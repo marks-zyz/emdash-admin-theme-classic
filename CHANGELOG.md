@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+- Accepts EmDash 1.6.0: the peer range is now `>=0.36.0 <1.7.0`. No CSS change. `@emdash-cms/admin` 1.6.0 moves to Kumo 2.19.0 (1.5.0 had 2.15.0). The 19 tests, the type check and the surface count (109 generated, 454 `!important` in skin.css) pass against it, and the anchors the 0.3.6 fix relies on (`data-settings-section`, `absolute end-4`) are still emitted by the 1.6.0 bundle. Checked live on a 1.6.0 site (in-baggio, astro dev, packed tarball): dashboard, content list and entry editor render with the skin at 1440 and 390, no horizontal scroll, 7 `section[data-settings-section]` bands in the editor.
+
 ## 0.3.6
 
 - Accepts EmDash 1.5.0: the peer range is now `>=0.36.0 <1.6.0`. `@emdash-cms/admin` 1.5.0 ships Kumo 2.15.0 (1.4.0 had 2.6.0). The 19 tests (one new), the type check and the surface count (109 generated, 457 `!important`, unchanged) pass against it. On a fresh 1.5.0 site with the skin on, the dashboard, the content list, the editor, the media library, taxonomies, menus, users, settings, plugins and the sign-in screen were opened in Chromium at 1440 and 390 pixels wide: the stylesheet loaded on each, with no horizontal scroll and no console error.
