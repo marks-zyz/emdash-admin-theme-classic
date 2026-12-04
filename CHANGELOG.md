@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8
+
+- Accepts EmDash 1.7.0: the peer range is now `>=0.36.0 <1.8.0`. `@emdash-cms/admin` 1.7.0 keeps Kumo 2.19.0 (same as 1.6.0); its `styles.css` only adds rules (editorial comments, presence pill, `grid-cols-subgrid`) and the anchors the stylesheet relies on (`data-settings-section`, `absolute end-4`, `data-sidebar`, `.emdash-sidebar`) are still emitted by the bundle. The class and `data-*` names `skin.css` targets resolve exactly as they do against 1.6.0 (123 class tokens and 23 attributes compared). The type check, the surface count (109 generated, 454 `!important`) and the tests pass against it (20, one new). Checked live on a fresh 1.7.0 site (`create-emdash` blog template, astro dev, packed tarball): dashboard, content list, entry editor, media, settings and users render with the skin at 1440 and 390, no horizontal scroll, no console error, 4 `section[data-settings-section]` bands in the editor.
+- CSS fix: with no byline set, the editor's Bylines section holds a full-width "Choose bylines" Popover trigger, and the rules written for the icon-only "+" (28px square, `inset-inline-end: 6px`) also matched it, so the button collapsed to a 28px box with its text spilling out. The same markup ships in 1.6.0, so this was already broken on 0.3.7. The three "+" selectors now require `[aria-label]` (the "+" has one, "Choose bylines" has none). New fixture in `test/panel-headers.test.mjs`; the same fixture with the guard removed measures 28px, so it can go red.
+
 ## 0.3.7
 
 - Accepts EmDash 1.6.0: the peer range is now `>=0.36.0 <1.7.0`. No CSS change. `@emdash-cms/admin` 1.6.0 moves to Kumo 2.19.0 (1.5.0 had 2.15.0). The 19 tests, the type check and the surface count (109 generated, 454 `!important` in skin.css) pass against it, and the anchors the 0.3.6 fix relies on (`data-settings-section`, `absolute end-4`) are still emitted by the 1.6.0 bundle. Checked live on a 1.6.0 site (in-baggio, astro dev, packed tarball): dashboard, content list and entry editor render with the skin at 1440 and 390, no horizontal scroll, 7 `section[data-settings-section]` bands in the editor.

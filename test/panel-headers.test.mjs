@@ -208,7 +208,7 @@ const PANELS_15 =
     "bylines",
     `<div data-emdash-outside="bylines" class="p-4">
       <div data-wrap class="mb-4 flex items-center gap-1.5 pe-10"><h3 data-h3 class="font-semibold">Cr&eacute;ditos</h3><button type="button" class="size-4">i</button></div>
-      <div data-content><button type="button" data-kumo-component="Popover" data-kumo-part="trigger" aria-expanded="false" data-plus class="absolute end-4 top-2 size-9">+</button>
+      <div data-content><button type="button" data-kumo-component="Popover" data-kumo-part="trigger" aria-expanded="false" data-plus aria-label="Add another byline" class="absolute end-4 top-2 size-9">+</button>
       <div class="space-y-2"><div class="rounded-lg border p-3">Ra&iacute;ssa</div></div></div>
     </div>`,
   ) +
@@ -284,4 +284,40 @@ test("1.5.0 sections (data-settings-section) keep the title band, the byline + a
   const mutantPage = await browser.newPage({ viewport: { width: 1280, height: 1400 } });
   const mutant = await measure15(mutantPage, MUTANT_15);
   assert.throws(() => validate15(mutant), /band|"\+"|collapsible/, "dropping the data-settings-section anchor must fail the fixture");
+});
+
+// Empty bylines state (admin 1.6.0 and 1.7.0 ContentSettingsSections): the section holds a full-width
+// "Choose bylines" Popover trigger, in flow, no aria-label. The "+" rules must not shrink it to 28px.
+const EMPTY_BYLINES = `<!doctype html>
+<html data-theme="classic" data-mode="light"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/skin.css"></head>
+<body><aside data-side="right" style="width:368px"><div data-sidebar="content-container"><div class="overflow-y-auto"><div>${section15(
+  "bylines",
+  `<div data-emdash-outside="bylines" class="p-4"><div class="flex items-center gap-1.5 pe-10"><h3 class="font-semibold">Bylines</h3></div><div class="mt-4"><button type="button" data-choose data-kumo-component="Popover" data-kumo-part="trigger" data-settings-field="bylines" aria-expanded="false" class="w-full">Choose bylines</button></div></div>`,
+)}</div></div></div></aside></body></html>`;
+
+const MUTANT_EMPTY = SKIN_CSS.replaceAll('[data-kumo-part="trigger"][aria-label]', '[data-kumo-part="trigger"]');
+assert.notEqual(MUTANT_EMPTY, SKIN_CSS, "the empty-state mutation must reach the [aria-label] guard");
+
+async function measureEmpty(page, skinCss) {
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/admin.css") return route.fulfill({ contentType: "text/css", body: ADMIN_CSS });
+    if (url.pathname === "/skin.css") return route.fulfill({ contentType: "text/css", body: skinCss });
+    return route.fulfill({ contentType: "text/html", body: EMPTY_BYLINES });
+  });
+  await page.goto("http://fixture.test/", { waitUntil: "networkidle" });
+  return page.evaluate(() => {
+    const r = document.querySelector("[data-choose]").getBoundingClientRect();
+    return { width: r.width, height: r.height, section: document.querySelector("section").getBoundingClientRect().width };
+  });
+}
+
+test("empty bylines: the full-width Choose bylines trigger is not shrunk to the 28px + box", async (t) => {
+  const browser = await chromium.launch({ headless: true });
+  t.after(() => browser.close());
+  const ok = await measureEmpty(await browser.newPage({ viewport: { width: 1280, height: 900 } }), SKIN_CSS);
+  assert.ok(ok.width > 200, `Choose bylines stays wide, got ${ok.width}px of a ${ok.section}px section`);
+  const bad = await measureEmpty(await browser.newPage({ viewport: { width: 1280, height: 900 } }), MUTANT_EMPTY);
+  assert.equal(bad.width, 28, "without the [aria-label] guard the trigger collapses to 28px, so the fixture can go red");
 });

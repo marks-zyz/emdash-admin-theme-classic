@@ -3046,8 +3046,11 @@ html[data-mode] section[data-sorting] .absolute.end-14.top-2 {
 
 /* EmDash 1.5.0 moved the "+" to `absolute end-4 top-2` and dropped the section drag handle, so
    nothing sits to its right: 6px from the border, the band's 38px right padding already clears it.
-   Anchored by attribute (named Kumo component) so no Tailwind class enters the bet. */
-html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"] {
+   Anchored by attribute (named Kumo component) so no Tailwind class enters the bet.
+   `[aria-label]` keeps this to the icon-only "+" ("Add another byline"): the same section also holds
+   the full-width "Choose bylines" Popover trigger (empty state, no aria-label), which these rules
+   shrank to a 28px square with its text spilling out (measured on admin 1.7.0, same markup in 1.6.0). */
+html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"][aria-label] {
   top: 4px;                       /* an unlayered rule already beats the layered `top-2` / `end-4` */
   inset-inline-end: 6px;
 }
@@ -3055,7 +3058,7 @@ html[data-mode] section[data-settings-section="bylines"] button[data-kumo-compon
 /* all three, same box and same hover */
 html[data-mode] :is(section[data-sorting], section[data-settings-section]) > div > div.flex:has(> h3) > button,
 html[data-mode] section[data-sorting] .absolute.end-14.top-2,
-html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"],
+html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"][aria-label],
 html[data-mode] section[data-sorting="false"] > button[data-sortable-handle] {
   display: grid !important;
   place-items: center !important;
@@ -3072,7 +3075,7 @@ html[data-mode] section[data-sorting="false"] > button[data-sortable-handle] {
 
 html[data-mode] :is(section[data-sorting], section[data-settings-section]) > div > div.flex:has(> h3) > button:hover,
 html[data-mode] section[data-sorting] .absolute.end-14.top-2:hover,
-html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"]:hover,
+html[data-mode] section[data-settings-section="bylines"] button[data-kumo-component="Popover"][data-kumo-part="trigger"][aria-label]:hover,
 html[data-mode] section[data-sorting="false"] > button[data-sortable-handle]:hover {
   background: var(--wp-line-soft) !important;
   color: var(--wp-text) !important;
