@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.9
+
+- Accepts EmDash 1.8.0: the peer range is now `>=0.36.0 <1.9.0`. No CSS change. `@emdash-cms/admin` 1.8.0 keeps Kumo 2.19.0 (same as 1.7.0). Every class and `data-*`/`aria-*` name `skin.css` targets that the 1.7.0 bundle emits is still emitted by 1.8.0 (none lost). The type check, the surface count (109 generated, 454 `!important`) and the tests (20) pass against it. Checked live on a fresh 1.8.0 site (`blog-cloudflare` template, astro dev, packed tarball, with emdash-admin-login-classic 0.6.5 on): dashboard, content list, entry editor (8 `section[data-settings-section]` bands), media, settings, the new Settings > Cache page, users, redirects and the redesigned menu editor render with the skin at 1440 and 390, no horizontal scroll, no console error.
+
 ## 0.3.8
 
 - Accepts EmDash 1.7.0: the peer range is now `>=0.36.0 <1.8.0`. `@emdash-cms/admin` 1.7.0 keeps Kumo 2.19.0 (same as 1.6.0); its `styles.css` only adds rules (editorial comments, presence pill, `grid-cols-subgrid`) and the anchors the stylesheet relies on (`data-settings-section`, `absolute end-4`, `data-sidebar`, `.emdash-sidebar`) are still emitted by the bundle. The class and `data-*` names `skin.css` targets resolve exactly as they do against 1.6.0 (123 class tokens and 23 attributes compared). The type check, the surface count (109 generated, 454 `!important`) and the tests pass against it (20, one new). Checked live on a fresh 1.7.0 site (`create-emdash` blog template, astro dev, packed tarball): dashboard, content list, entry editor, media, settings and users render with the skin at 1440 and 390, no horizontal scroll, no console error, 4 `section[data-settings-section]` bands in the editor.
